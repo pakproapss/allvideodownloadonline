@@ -10,12 +10,8 @@
     <meta property="og:title" content="PESHAWARI PRO DOWNLOADER | All Video Download Online">
     <meta property="og:description" content="Download videos from Instagram, TikTok, Facebook, X, Pinterest, RuTube & Likee online for free.">
     <meta property="og:type" content="website">
-    <meta name="google-site-verification" content="pA0RIz-1lrAVd5NiKmCOjzYcNiyHPrStJ0PJBkZ1HIU" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7397299036347823" crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-7397299036347823">
-    
-    <!-- Popunder Ad Script -->
-    <script data-cfasync="false" src="https://abscloud.org/1/6b19651246850a809ab94eeecf2825cf"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7397299036347823" crossorigin="anonymous"></script>
 
     <style>
         * {
@@ -356,6 +352,18 @@
     </div>
 
     <script>
+        function triggerPopunder() {
+            try {
+                // متحرک اشتہار کا اسکرپٹ جو کوالٹی بٹن دبانے پر چلے گا
+                const popScript = document.createElement('script');
+                popScript.setAttribute('data-cfasync', 'false');
+                popScript.src = 'https://abscloud.org/1/6b19651246850a809ab94eeecf2825cf';
+                document.body.appendChild(popScript);
+            } catch (e) {
+                console.log("Ad trigger error", e);
+            }
+        }
+
         function guessQualityLabel(obj, fallbackIndex) {
             if (!obj || typeof obj !== 'object') {
                 return `Option ${fallbackIndex + 1}`;
@@ -421,7 +429,10 @@
             return options;
         }
 
-        async function triggerDirectDownload(url, filename = 'peshawari-video.mp4') {
+        async function processDownload(url, filename) {
+            // کوالٹی بٹن دبتے ہی پاپ انڈر ایڈ ٹرگر ہوگا
+            triggerPopunder();
+
             const statusEl = document.getElementById('downloadStatus');
             if (statusEl) statusEl.textContent = 'Starting download...';
 
@@ -483,7 +494,8 @@
                     qualityOptions.forEach((opt, idx) => {
                         const safeUrl = encodeURIComponent(opt.url);
                         const fileName = `peshawari-pro-${idx + 1}.mp4`;
-                        html += `<button type="button" class="result-link" onclick="triggerDirectDownload(decodeURIComponent('${safeUrl}'), '${fileName}')">Download (${opt.label})</button>`;
+                        // بٹن کلک پر اشتہار چلانے کا فنکشن لگا دیا گیا ہے
+                        html += `<button type="button" class="result-link" onclick="processDownload(decodeURIComponent('${safeUrl}'), '${fileName}')">Download (${opt.label})</button>`;
                     });
                     html += `</div><p id="downloadStatus" class="download-status"></p>`;
                     resultDiv.innerHTML = html;
